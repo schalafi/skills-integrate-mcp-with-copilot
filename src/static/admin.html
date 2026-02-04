@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Admin - Mergington</title>
+  </head>
+  <body>
+    <h1>Admin</h1>
+    <div>
+      <label>Username: <input id="username" /></label>
+      <label>Password: <input id="password" type="password" /></label>
+      <button id="login">Login</button>
+    </div>
+    <div id="status"></div>
+    <script>
+      async function login() {
+        const u = document.getElementById('username').value
+        const p = document.getElementById('password').value
+        const res = await fetch('/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: u, password: p })
+        })
+        const data = await res.json()
+        if (res.ok) {
+          localStorage.setItem('admin-token', data.token)
+          document.getElementById('status').innerText = 'Logged in'
+        } else {
+          document.getElementById('status').innerText = data.detail || 'Login failed'
+        }
+      }
+      document.getElementById('login').addEventListener('click', login)
+    </script>
+  </body>
+</html>
